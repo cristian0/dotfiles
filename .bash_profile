@@ -61,7 +61,7 @@ shopt -s nocaseglob;
 shopt -s cdspell;
 
 #
-# setup ssh-agent: un solo agent su socket fisso (OpenSSH 10.x non usa piu' /tmp/ssh-*),
+# setup ssh-agent: un solo agent su socket fisso (OpenSSH 10.x non usa più /tmp/ssh-*),
 # chiave caricata dal portachiavi macOS; inoltrata a mulo con ForwardAgent
 #
 # in una sessione ssh verso il Mac con agent inoltrato, si usa quello
