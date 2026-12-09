@@ -1,0 +1,23 @@
+# Herdr: in prova accanto a tmux (cm/cc restano la via principale).
+# Tracciato in dotfiles e symlinkato come ~/.config/herdr/config.toml su
+# entrambe le macchine: il Mac (server) e air (client di `hr --ssh`).
+# Default completi: herdr --default-config. Verifica: herdr config check.
+# Dopo una modifica: herdr server reload-config.
+# Documentazione del setup: homeserver/REMOTE-WORK-MAC.md, sezione Herdr.
+
+[keys]
+# Prefisso come tmux (ctrl+b). Herdr e tmux non vanno mai annidati.
+# Alt-s come in tmux: elenco dei workspace (su air Alacritty manda Alt come Meta).
+workspace_picker = ["prefix+w", "alt+s"]
+# Alt-p resta libero: in fase 2 aprirà il selettore progetti `hc` in un popup.
+
+[ui]
+# Schermo piccolo di air: barra laterale stretta, che si riduce a una
+# colonna di stato (non sparisce) con prefix+b.
+sidebar_width = 20
+sidebar_min_width = 16
+sidebar_collapsed_mode = "compact"
+
+[ui.toast]
+# Notifiche dentro Herdr: "terminal" e "system" non attraversano mosh.
+delivery = "herdr"

@@ -19,7 +19,8 @@ This is a personal dotfiles repository containing shell configuration, aliases, 
 |---|---|---|
 | **Portabile** (Mac + Omarchy) | `.shared` | **default per roba nuova**; parti OS-specifiche in `if __is_mac` |
 | **Solo Mac** | `.aliases`, `.functions`, `.exports`, `.bash_profile`, `.bash_prompt`, `.inputrc` | solo il Mac; su Omarchy esistono ma NON sono usati |
-| **Solo air** (Omarchy) | `.extra.air` | config di shell di air (`cm`/`mm`/`pimg` + export); symlinkata come `~/.extra`; il Mac NON la sorgenta |
+| **Solo air** (Omarchy) | `.extra.air` | config di shell di air (`cm`/`mm`/`hr`/`pimg` + export); symlinkata come `~/.extra`; il Mac NON la sorgenta |
+| **Herdr** (Mac + air) | `.config/herdr/config.toml` | symlinkata in `~/.config/herdr/`: a mano sul Mac, da `install-omarchy.sh` su air (`symlink-setup.sh` non la tocca); Herdr è in prova accanto a tmux, vedi homeserver `REMOTE-WORK-MAC.md` §3.11 |
 | **Locale / privato** | `~/.extra` (gitignored qui) | file per-macchina; su air è un symlink a `.extra.air` |
 
 `.shared` è sorgente in fondo a `.bash_profile` (Mac) e da `~/.extra` (Omarchy), così vince sempre sulle impostazioni precedenti. Omarchy ha il suo stack (starship/eza/zoxide) e NON usa i file bash del repo tranne `.shared`.

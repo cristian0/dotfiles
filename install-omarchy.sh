@@ -45,6 +45,26 @@ else
 	echo "•  creato symlink ~/.extra → ${EXTRA_AIR}"
 fi
 
+# 2. ~/.config/herdr/config.toml -> .config/herdr/config.toml (idempotente)
+#
+# Config di Herdr (in prova accanto a tmux), condivisa col Mac. Serve ad air
+# come client di `hr --ssh`; herdr si installa a parte (vedi homeserver,
+# REMOTE-WORK-MAC.md, sezione Herdr).
+HERDR_SRC="${REPO}/.config/herdr/config.toml"
+HERDR_DST="${HOME}/.config/herdr/config.toml"
+if [ -L "${HERDR_DST}" ] && [ "$(readlink "${HERDR_DST}")" = "${HERDR_SRC}" ]; then
+	echo "•  config di herdr già symlinkata — niente da fare"
+else
+	mkdir -p "$(dirname "${HERDR_DST}")"
+	if [ -e "${HERDR_DST}" ] || [ -L "${HERDR_DST}" ]; then
+		backup="${HERDR_DST}.bak.$(date +%Y%m%d-%H%M%S)"
+		mv "${HERDR_DST}" "${backup}"
+		echo "•  config di herdr preesistente spostata in ${backup}"
+	fi
+	ln -s "${HERDR_SRC}" "${HERDR_DST}"
+	echo "•  creato symlink ${HERDR_DST} → ${HERDR_SRC}"
+fi
+
 echo
 echo "✓  Fatto. Apri un nuovo terminale (o:  source ~/.extra)."
 echo "   NON lanciare symlink-setup.sh su Omarchy."

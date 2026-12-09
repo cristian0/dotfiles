@@ -15,6 +15,25 @@ cm() {
 	mosh --server=/opt/homebrew/bin/mosh-server mac -- /Users/cristiano/bin/cc "$@"
 }
 
+# hr: Herdr sul Mac di casa, IN PROVA accanto a cm/tmux (cm resta la via principale).
+#   hr              via mosh (roaming, tethering): stessa strada di cm
+#   hr --ssh [...]  herdr --remote via ssh: incolla immagini, appunti locali;
+#                   serve herdr anche su air; opzioni extra passate a herdr
+# Il server Herdr sul Mac parte al login grafico (LaunchAgent), per il portachiavi.
+hr() {
+	case "${1:-}" in
+	"") mosh --server=/opt/homebrew/bin/mosh-server mac -- /opt/homebrew/bin/herdr ;;
+	--ssh)
+		shift
+		herdr --remote mac "$@"
+		;;
+	*)
+		echo "uso: hr [--ssh [opzioni herdr]]" >&2
+		return 2
+		;;
+	esac
+}
+
 # mm: come `ssh mac` ma via mosh (shell di login sul Mac di casa, senza tmux)
 mm() {
 	mosh --server=/opt/homebrew/bin/mosh-server mac
