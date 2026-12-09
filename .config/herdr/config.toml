@@ -1,3 +1,4 @@
+onboarding = false
 # Herdr: in prova accanto a tmux (cm/cc restano la via principale).
 # Tracciato in dotfiles e symlinkato come ~/.config/herdr/config.toml su
 # entrambe le macchine: il Mac (server) e air (client di `hr --ssh`).
